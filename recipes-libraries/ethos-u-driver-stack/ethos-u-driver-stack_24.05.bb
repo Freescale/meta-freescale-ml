@@ -28,14 +28,12 @@ do_configure() {
     cmake_do_configure
 }
 
-do_compile () {
+do_compile:prepend() {
     cmake_do_compile
-    setuptools3_do_compile
 }
 
-do_install () {
+do_install:prepend() {
     cmake_do_install
-    setuptools3_do_install
 }
 
 RDEPENDS:${PN} = "flatbuffers python3-numpy python3-pillow"
