@@ -5,6 +5,8 @@ Subject: [PATCH] Fixes LICENSE file in python
 
 Fixes: #8376
 Upstream-Status: Backport [https://github.com/google/flatbuffers/commit/6cb4d671a88e054744ce3029df9e733dc724ee76]
+
+Signed-off-by: Neena Busireddy <neenareddy.busireddy@nxp.com>
 ---
  python/setup.cfg | 2 +-
  python/setup.py  | 1 -
