@@ -22,7 +22,10 @@ DEPENDS = "\
 
 require tensorflow-lite-${PV}.inc
 require recipes-libraries/xnnpack/xnnpack-kleidiai.inc
-SRC_URI = "${TENSORFLOW_LITE_SRC};branch=${SRCBRANCH_tf};name=tf"
+SRC_URI = "\
+    ${TENSORFLOW_LITE_SRC};branch=${SRCBRANCH_tf};name=tf \
+    file://tensorflow-lite.pc.in \
+"
 
 # Versioned by its upload date, not by PV; the same file name exists
 # under other dates with different content.
@@ -138,6 +141,13 @@ do_install() {
     ${STAGING_BINDIR_NATIVE}/pip3 install --disable-pip-version-check -vvv --platform linux_${TARGET_ARCH} \
         -t ${D}/${PYTHON_SITEPACKAGES_DIR} --no-cache-dir --no-deps \
         ${B}/tflite_pip/dist/tflite_runtime-*.whl
+
+    # Install pkg-config file
+    install -d ${D}${libdir}/pkgconfig
+    install -m 0644 ${UNPACKDIR}/tensorflow-lite.pc.in ${D}${libdir}/pkgconfig/tensorflow2-lite.pc
+    sed -i 's:@version@:${PV}:g
+        s:@libdir@:${libdir}:g
+        s:@includedir@:${includedir}:g' ${D}${libdir}/pkgconfig/tensorflow2-lite.pc
 
     # Fixup ownership of files
     chown -R root:root ${D}
