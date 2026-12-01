@@ -10,6 +10,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=86d3f3a95c324c9479bd8986968f4327"
 DEPENDS = "litert neutron tensorflow-lite-host-tools-native"
 
 require litert-${PV}.inc
+require litert-deps-${PV}.inc
 require recipes-libraries/xnnpack/xnnpack-kleidiai.inc
 require recipes-libraries/tflite-delegate/tflite-delegate-abseil.inc
 
@@ -19,6 +20,9 @@ SRCREV_neutron = "be8bf3997c70247bf46649f2304209fef82d4802"
 
 SRCREV_FORMAT = "neutron_tf"
 
+# The CMake build's third-party sources come from their own hosts
+# (Eigen on gitlab.com, KleidiAI on gitlab.arm.com)
+# nooelint: oelint.vars.srcuridomains
 SRC_URI = "${NEUTRON_DELEGATE_SRC};branch=${SRCBRANCH_neutron};name=neutron \
            ${LITERT_SRC};branch=${SRCBRANCH_litert};name=litert;destsuffix=litertgit \
 "
@@ -30,7 +34,6 @@ inherit python3native cmake
 EXTRA_OECMAKE = "-DCMAKE_SYSROOT=${PKG_CONFIG_SYSROOT_DIR}"
 EXTRA_OECMAKE += "\
     -DBUILD_FOR_LITERT=ON \
-    -DFETCHCONTENT_FULLY_DISCONNECTED=OFF \
     -DGIT_COMMIT_HASH=${SRCREV_neutron} \
     -DTFLITE_HOST_TOOLS_DIR=${STAGING_BINDIR_NATIVE} \
     -DFETCHCONTENT_SOURCE_DIR_TENSORFLOW=${UNPACKDIR}/litertgit \
@@ -39,13 +42,7 @@ EXTRA_OECMAKE += "\
 
 CXXFLAGS += "-fPIC -ffile-prefix-map=${WORKDIR}="
 
-do_configure[network] = "1"
 do_configure:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-
     # There is no Fortran compiler in the toolchain, but bitbake sets this variable anyway
     # with unavailable binary.
     export FC=""
