@@ -21,7 +21,12 @@ DEPENDS = "\
 "
 
 require litert-${PV}.inc
+require litert-deps-${PV}.inc
 require recipes-libraries/xnnpack/xnnpack-kleidiai.inc
+
+# The CMake build's third-party sources come from their own hosts
+# (Eigen on gitlab.com, KleidiAI on gitlab.arm.com)
+# nooelint: oelint.vars.srcuridomains
 SRC_URI = "${LITERT_SRC};branch=${SRCBRANCH_litert};name=litert"
 
 SRCREV_FORMAT = "litert_kleidiai"
@@ -39,7 +44,6 @@ PACKAGECONFIG[python-example] = ",,,python3-pillow"
 
 EXTRA_OECMAKE = "\
     -DCMAKE_SYSROOT=${PKG_CONFIG_SYSROOT_DIR} \
-    -DFETCHCONTENT_FULLY_DISCONNECTED=OFF \
     -DTFLITE_HOST_TOOLS_DIR=${STAGING_BINDIR_NATIVE} \
     -DTFLITE_ENABLE_NNAPI=off \
     -DTFLITE_ENABLE_NNAPI_VERBOSE_VALIDATION=on \
@@ -52,13 +56,7 @@ EXTRA_OECMAKE = "\
 
 CXXFLAGS += "-fPIC -ffile-prefix-map=${WORKDIR}="
 
-do_configure[network] = "1"
 do_configure:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-
     # There is no Fortran compiler in the toolchain, but bitbake sets this variable anyway
     # with unavailable binary.
     export FC=""
