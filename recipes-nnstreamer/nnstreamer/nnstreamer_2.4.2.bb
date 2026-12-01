@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# PACKAGECONFIG is chosen per SoC; built for the target only.
 SUMMARY = "NNStreamer, Stream Pipeline Paradigm for Neural Network Applications"
 DESCRIPTION = "NNStreamer is a GStreamer plugin allowing to construct neural network applications with stream pipeline paradigm."
 HOMEPAGE = "https://nnstreamer.ai"
