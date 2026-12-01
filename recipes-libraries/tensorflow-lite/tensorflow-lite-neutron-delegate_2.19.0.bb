@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Delegate for the i.MX 95/943 Neutron NPU; target hardware only.
 # Copyright 2023-2025 NXP
 SUMMARY = "TensorFlow Lite Neutron Delegate"
 DESCRIPTION = "TensorFlow Lite delegate that offloads supported operations to the NXP eIQ Neutron NPU"
