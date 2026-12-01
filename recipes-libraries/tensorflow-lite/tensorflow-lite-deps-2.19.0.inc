@@ -1,11 +1,9 @@
 # Third-party sources the TensorFlow Lite 2.19 CMake build would otherwise
 # download in do_configure, pinned to the revisions it names in
 # tensorflow/lite/tools/cmake/modules and tensorflow/lite/cmake (fft2d's
-# v1.0 tarball as its git tag).
-# Each unpacks under the directory name CMake gave it in ${B}, so debug
-# source paths stay as they were.
+# v1.0 tarball as its git tag); the native tools' share is in its own .inc.
 
-TFLITE_DEPS_DIR = "${UNPACKDIR}/tflite-deps"
+require tensorflow-lite-deps-tools-2.19.0.inc
 
 # pthreadpool clones FXdiv's master; fxdiv's rev is the commit it resolves to
 SRC_URI:append = " \
@@ -13,10 +11,8 @@ SRC_URI:append = " \
     git://github.com/pytorch/cpuinfo.git;protocol=https;branch=main;rev=8a1772a0c5c447df2d18edf33ec4603a8c9c04a6;name=cpuinfo;destsuffix=tflite-deps/cpuinfo \
     git://gitlab.com/libeigen/eigen.git;protocol=https;branch=master;rev=33d0937c6bdf5ec999939fb17f2a553183d14a74;name=eigen;destsuffix=tflite-deps/eigen \
     git://github.com/google/farmhash.git;protocol=https;branch=master;rev=0d859a811870d10f53a594927d0d0b97573ad06d;name=farmhash;destsuffix=tflite-deps/farmhash \
-    git://github.com/google/flatbuffers.git;protocol=https;branch=master;rev=e6463926479bd6b330cbcf673f7e917803fd5831;name=flatbuffers;destsuffix=tflite-deps/flatbuffers \
     git://github.com/google/gemmlowp.git;protocol=https;branch=master;rev=16e8662c34917be0065110bfcd9cc27d30f52fdf;name=gemmlowp;destsuffix=tflite-deps/gemmlowp \
     git://github.com/jax-ml/ml_dtypes.git;protocol=https;branch=main;rev=00d98cd92ade342fef589c0470379abb27baebe9;name=mldtypes;destsuffix=tflite-deps/ml_dtypes \
-    git://github.com/protocolbuffers/protobuf.git;protocol=https;branch=main;rev=90b73ac3f0b10320315c2ca0d03a5a9b095d2f66;name=protobuf;destsuffix=tflite-deps/protobuf \
     git://github.com/google/ruy.git;protocol=https;branch=master;rev=3286a34cc8de6149ac6844107dfdffac91531e72;name=ruy;destsuffix=tflite-deps/ruy \
     git://github.com/google/XNNPACK.git;protocol=https;branch=master;rev=6a834a09c53765bea56b8aea9a644a90564fe3a5;name=xnnpack;destsuffix=tflite-deps/xnnpack \
     git://github.com/Maratyszcza/pthreadpool.git;protocol=https;branch=master;rev=4fe0e1e183925bf8cfa6aae24237e724a96479b8;name=pthreadpool;destsuffix=tflite-deps/pthreadpool-source \
@@ -34,16 +30,13 @@ SRC_URI:append = " ${@bb.utils.contains('PACKAGECONFIG', 'gpu-delegate', ' \
 ', '', d)}"
 
 EXTRA_OECMAKE:append = " \
-    -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
     -DFETCHCONTENT_SOURCE_DIR_ABSEIL-CPP=${TFLITE_DEPS_DIR}/abseil-cpp \
     -DFETCHCONTENT_SOURCE_DIR_CPUINFO=${TFLITE_DEPS_DIR}/cpuinfo \
     -DFETCHCONTENT_SOURCE_DIR_EIGEN=${TFLITE_DEPS_DIR}/eigen \
     -DFETCHCONTENT_SOURCE_DIR_FARMHASH=${TFLITE_DEPS_DIR}/farmhash \
     -DFETCHCONTENT_SOURCE_DIR_FFT2D=${TFLITE_DEPS_DIR}/fft2d \
-    -DFETCHCONTENT_SOURCE_DIR_FLATBUFFERS=${TFLITE_DEPS_DIR}/flatbuffers \
     -DFETCHCONTENT_SOURCE_DIR_GEMMLOWP=${TFLITE_DEPS_DIR}/gemmlowp \
     -DFETCHCONTENT_SOURCE_DIR_ML_DTYPES=${TFLITE_DEPS_DIR}/ml_dtypes \
-    -DFETCHCONTENT_SOURCE_DIR_PROTOBUF=${TFLITE_DEPS_DIR}/protobuf \
     -DFETCHCONTENT_SOURCE_DIR_RUY=${TFLITE_DEPS_DIR}/ruy \
     -DFETCHCONTENT_SOURCE_DIR_XNNPACK=${TFLITE_DEPS_DIR}/xnnpack \
     -DPTHREADPOOL_SOURCE_DIR=${TFLITE_DEPS_DIR}/pthreadpool-source \
@@ -56,7 +49,3 @@ EXTRA_OECMAKE:append = " \
         -DFETCHCONTENT_SOURCE_DIR_EGL_HEADERS=${TFLITE_DEPS_DIR}/egl_headers \
     ', '', d)} \
 "
-
-# Debug paths as CMake's own download in ${B} produced them; an append,
-# because toolchain/gcc.bbclass assigns DEBUG_PREFIX_MAP_EXTRA after the recipe
-DEBUG_PREFIX_MAP_EXTRA:append = " -ffile-prefix-map=${TFLITE_DEPS_DIR}=${TARGET_DBGSRC_DIR}"
