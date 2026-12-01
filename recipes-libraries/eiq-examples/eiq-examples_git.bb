@@ -25,7 +25,8 @@ do_install () {
 }
 
 RDEPENDS:${PN} = "\
-    python3 \
+    python3-compression \
+    python3-core \
     python3-numpy \
     python3-opencv \
     python3-pillow \

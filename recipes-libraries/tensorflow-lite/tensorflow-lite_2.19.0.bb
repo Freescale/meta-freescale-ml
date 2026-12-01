@@ -160,7 +160,8 @@ FILES:${PN} += "${libdir}/python*"
 
 RDEPENDS:${PN} = "\
     ${RDEPENDS_OPENCL} \
-    python3 \
+    python3-core \
+    python3-ctypes \
     python3-numpy \
 "
 RDEPENDS_OPENCL = "virtual-opencl-icd"

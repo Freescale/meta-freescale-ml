@@ -82,6 +82,29 @@ INSANE_SKIP:${PN} += "dev-deps"
 
 FILES_SOLIBSDEV = ""
 FILES:${PN} = "${bindir}/* ${libdir}/*"
-RDEPENDS:${PN} = "python3 python3-attrs python3-decorator python3-numpy python3-psutil tim-vx"
+RDEPENDS:${PN} = "\
+    python3-attrs \
+    python3-compression \
+    python3-core \
+    python3-crypt \
+    python3-ctypes \
+    python3-datetime \
+    python3-debugger \
+    python3-decorator \
+    python3-html \
+    python3-io \
+    python3-json \
+    python3-logging \
+    python3-math \
+    python3-multiprocessing \
+    python3-netclient \
+    python3-numbers \
+    python3-numpy \
+    python3-pickle \
+    python3-psutil \
+    python3-stringold \
+    python3-threading \
+    tim-vx \
+"
 
 COMPATIBLE_MACHINE = "(mx8mp-nxp-bsp)"
