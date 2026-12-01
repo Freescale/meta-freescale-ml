@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Profiles the SoC's GPU via libgpuperfcnt and perf; target only.
 SUMMARY = "A GStreamer NNstreamer pipelines real-time profiling plugin"
 DESCRIPTION = "NNShark is a GStreamer tracer plugin, forked from GstShark, for real-time performance profiling of NNStreamer pipelines. Its tracers report figures such as processing time, latency, framerate, queue level and CPU, GPU, DDR and power usage."
 HOMEPAGE = "https://github.com/nnstreamer/nnshark"
