@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# OpenVX binding for the i.MX 8 VeriSilicon NPU; target hardware only.
 SUMMARY = "Tensor Interface Module for OpenVX"
 DESCRIPTION = "TIM-VX is a software integration module provided by VeriSilicon to facilitate deployment of Neural-Networks on OpenVX enabled ML accelerators. It serves as the backend binding for runtime frameworks such as Android NN, Tensorflow-Lite, MLIR, TVM and more."
 HOMEPAGE = "https://github.com/VeriSilicon/TIM-VX"
