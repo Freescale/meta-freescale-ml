@@ -29,6 +29,17 @@ SRC_URI:append = " ${@bb.utils.contains('PACKAGECONFIG', 'gpu-delegate', ' \
     git://github.com/KhronosGroup/EGL-Registry.git;protocol=https;branch=main;rev=649981109e263b737e7735933c90626c29a306f2;name=eglheaders;destsuffix=tflite-deps/egl_headers \
 ', '', d)}"
 
+# The OpenGL and EGL registries ship no LICENSE file, so CMake would
+# download the Apache-2.0 text Khronos publishes them under; it only
+# records it, and takes a copy found under the name it would download to.
+tflite_khronos_licenses() {
+    for h in opengl_headers egl_headers; do
+        cp ${COMMON_LICENSE_DIR}/Apache-2.0 ${TFLITE_DEPS_DIR}/$h/${h}_LICENSE.txt
+    done
+}
+tflite_khronos_licenses[doc] = "Provides the Apache-2.0 text of the Khronos OpenGL and EGL registries"
+do_unpack[postfuncs] += "${@bb.utils.contains('PACKAGECONFIG', 'gpu-delegate', 'tflite_khronos_licenses', '', d)}"
+
 EXTRA_OECMAKE:append = " \
     -DFETCHCONTENT_SOURCE_DIR_ABSEIL-CPP=${TFLITE_DEPS_DIR}/abseil-cpp \
     -DFETCHCONTENT_SOURCE_DIR_CPUINFO=${TFLITE_DEPS_DIR}/cpuinfo \
