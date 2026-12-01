@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Configured per SoC; its host tools are tensorflow-lite-host-tools.
 # Copyright 2025 NXP
 SUMMARY = "LiteRT on-device machine learning runtime"
 DESCRIPTION = "Google's open-source high-performance runtime for on-device AI"
