@@ -44,6 +44,9 @@ SOLIBS = ".so"
 FILES_SOLIBSDEV = ""
 
 FILES:${PN} += "${nonarch_base_libdir}/firmware/*"
+
+# The firmware is a 32-bit RISC-V ELF that runs on the NPU, not the Cortex-A55 cores
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "arch"
 
 COMPATIBLE_MACHINE = "(mx943-nxp-bsp|mx95-nxp-bsp)"
