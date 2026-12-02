@@ -169,7 +169,7 @@ PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 
 # A separate tests package for the test binaries not appearing in the main package
 PACKAGE_BEFORE_PN = "${PN}-tests"
-FILES:${PN}-tests = "${bindir}/${BP}/tests/*"
+FILES:${PN}-tests += "${bindir}/${BP}/tests/*"
 
 # Adjust the Python runtime dependency inherited from setuptools3-base.bbclass
 # since Python support for this recipe is conditional
