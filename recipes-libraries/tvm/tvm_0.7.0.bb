@@ -80,8 +80,6 @@ do_install () {
         ${D}${includedir}
 }
 
-INSANE_SKIP:${PN} += "dev-deps"
-
 FILES_SOLIBSDEV = ""
 FILES:${PN} += "${bindir}/* ${libdir}/*"
 RDEPENDS:${PN} = "\
