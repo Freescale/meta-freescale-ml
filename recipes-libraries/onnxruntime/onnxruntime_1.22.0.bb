@@ -169,15 +169,19 @@ PACKAGE_ARCH = "${MACHINE_SOCARCH}"
 PACKAGE_BEFORE_PN = "${PN}-tests"
 FILES:${PN}-tests += "${bindir}/${BP}/tests/*"
 
+# libonnxruntime.so.1 dlopens libonnxruntime_providers_shared.so from its own
+# directory to load shared-library execution providers, so it is runtime code
+FILES_SOLIBSDEV = "${libdir}/libonnxruntime${SOLIBSDEV}"
+FILES:${PN} += "${libdir}/libonnxruntime_providers_shared.so"
+
 # Adjust the Python runtime dependency inherited from setuptools3-base.bbclass
 # since Python support for this recipe is conditional
 RDEPENDS:${PN}:remove:class-target = "\
     ${@bb.utils.contains('PACKAGECONFIG', 'python', '', 'python3-core', d)}"
 
-# libonnxruntime_providers_shared.so is being packaged into -dev which is intended
-INSANE_SKIP:${PN}-dev += "dev-elf"
-
-# libcustom_op_library.so is in bindir, which is intended;
-# onnxruntime_shared_lib_test requires the shlib to be in the same directory as testdata to run properly
+# onnxruntime_shared_lib_test dlopens ./libcustom_op_library.so beside its
+# testdata, so the library and its debug file stay in the tests directory
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-tests += "libdir"
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-dbg += "libdir"

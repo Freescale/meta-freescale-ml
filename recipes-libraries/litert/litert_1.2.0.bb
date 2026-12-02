@@ -98,8 +98,6 @@ RDEPENDS:${PN} = "\
 RDEPENDS_OPENCL = "virtual-opencl-icd"
 RDEPENDS_OPENCL:mx8mm-nxp-bsp = ""
 
-INSANE_SKIP:${PN} += "dev-deps"
-
 # TensorFlow and TensorFlow Lite both exports few files, suppress the error
 SSTATE_ALLOW_OVERLAP_FILES = "/"
 

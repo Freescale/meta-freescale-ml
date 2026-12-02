@@ -139,6 +139,10 @@ do_install() {
         -t ${D}/${PYTHON_SITEPACKAGES_DIR} --no-cache-dir --no-deps \
         ${B}/tflite_pip/dist/tflite_runtime-*.whl
 
+    # remove the build host info to improve reproducibility
+    sed -i "s#${WORKDIR}#/workdir#g" \
+        ${D}/${PYTHON_SITEPACKAGES_DIR}/tflite_runtime-${PV}.dist-info/direct_url.json
+
     # Install pkg-config file
     install -d ${D}${libdir}/pkgconfig
     install -m 0644 ${UNPACKDIR}/tensorflow-lite.pc.in ${D}${libdir}/pkgconfig/tensorflow2-lite.pc
@@ -163,16 +167,8 @@ RDEPENDS:${PN} = "\
 RDEPENDS_OPENCL = "virtual-opencl-icd"
 RDEPENDS_OPENCL:mx8mm-nxp-bsp = ""
 
-INSANE_SKIP:${PN} += "dev-deps"
-
 # TensorFlow and TensorFlow Lite both exports few files, suppress the error
 # SSTATE_ALLOW_OVERLAP_FILES = "${D}${includedir}"
 SSTATE_ALLOW_OVERLAP_FILES = "/"
 
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-
-INSANE_SKIP:${PN} += "\
-    already-stripped \
-    staticdev \
-    buildpaths \
-"
