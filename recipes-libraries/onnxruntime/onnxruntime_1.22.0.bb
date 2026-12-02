@@ -129,14 +129,12 @@ do_compile:append() {
 }
 
 do_install:append() {
-    CP_ARGS="-Prf --preserve=mode,timestamps --no-preserve=ownership"
-
     # Ensure target dir exists
     install -d ${D}${bindir}/${BP}
 
     # Copy squeezenet updated model from onnxruntime-imx repo
     if [ -d ${S}/example-models/ ]; then
-        cp $CP_ARGS ${S}/example-models/squeezenet ${D}${bindir}/${BP}/
+        cp -Prf --preserve=mode,timestamps --no-preserve=ownership ${S}/example-models/squeezenet ${D}${bindir}/${BP}/
     fi
 
     # If cmake installs 'onnx_test_runner' at bindir level, move to package
@@ -154,7 +152,7 @@ do_install:append() {
     install -m 0744 ${B}/onnxruntime_mlas_test ${D}${bindir}/${BP}/tests
     install -m 0744 ${B}/onnxruntime_shared_lib_test ${D}${bindir}/${BP}/tests
     install -m 0744 ${B}/onnxruntime_test_all ${D}${bindir}/${BP}/tests
-    cp $CP_ARGS ${B}/testdata ${D}${bindir}/${BP}/tests
+    cp -Prf --preserve=mode,timestamps --no-preserve=ownership ${B}/testdata ${D}${bindir}/${BP}/tests
 
     if ${@bb.utils.contains('PACKAGECONFIG', 'python', 'true', 'false', d)}; then
         setuptools3_do_install

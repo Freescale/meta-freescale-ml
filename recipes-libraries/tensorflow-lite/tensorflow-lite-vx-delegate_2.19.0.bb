@@ -60,7 +60,7 @@ do_install() {
     # install header files
     install -d ${D}${includedir}/tensorflow-lite-vx-delegate
     cd ${S}
-    cp --parents \
+    cp --parents --no-preserve=ownership \
         $(find . -name "*.h*") \
         ${D}${includedir}/tensorflow-lite-vx-delegate
 

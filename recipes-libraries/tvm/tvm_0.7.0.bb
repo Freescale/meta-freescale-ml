@@ -55,7 +55,7 @@ do_install () {
 
     install -d ${D}${bindir}/${PN}-${PV}/examples
     # Install python example
-    cp ${S}/tests/python/contrib/test_vsi_npu/label_image.py ${D}${bindir}/${PN}-${PV}/examples
+    install -m 0644 ${S}/tests/python/contrib/test_vsi_npu/label_image.py ${D}${bindir}/${PN}-${PV}/examples
 
     setuptools3_do_install
     rm -fr ${D}${datadir}
@@ -70,12 +70,12 @@ do_install () {
 
     # Install additional header files that tvm public interface depends on
     cd ${S}/3rdparty/dlpack/include
-    cp --parents \
+    cp --parents --no-preserve=ownership \
         $(find . -name "*.h*") \
         ${D}${includedir}
 
     cd ${S}/3rdparty/dmlc-core/include
-    cp --parents \
+    cp --parents --no-preserve=ownership \
         $(find . -name "*.h*") \
         ${D}${includedir}
 }

@@ -18,7 +18,7 @@ CVE_PRODUCT = "nxp:eiq-example"
 do_install () {
     # install scripts to /usr/bin
     install -d ${D}${bindir}/${PN}-${PV}/
-    cp ${S}/download_models.py ${D}${bindir}/${PN}-${PV}/
+    install -m 0644 ${S}/download_models.py ${D}${bindir}/${PN}-${PV}/
     cp -r ${S}/dms ${D}${bindir}/${PN}-${PV}/
     cp -r ${S}/face_recognition ${D}${bindir}/${PN}-${PV}/
     cp -r ${S}/image_classification ${D}${bindir}/${PN}-${PV}/
