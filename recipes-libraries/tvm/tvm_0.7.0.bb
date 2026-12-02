@@ -83,7 +83,7 @@ do_install () {
 INSANE_SKIP:${PN} += "dev-deps"
 
 FILES_SOLIBSDEV = ""
-FILES:${PN} = "${bindir}/* ${libdir}/*"
+FILES:${PN} += "${bindir}/* ${libdir}/*"
 RDEPENDS:${PN} = "\
     python3-attrs \
     python3-compression \
