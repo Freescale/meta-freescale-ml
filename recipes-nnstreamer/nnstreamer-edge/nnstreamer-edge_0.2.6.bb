@@ -29,3 +29,5 @@ EXTRA_OECMAKE = "\
 FILES_SOLIBSDEV:remove = "${libdir}/lib*${SOLIBSDEV}"
 FILES:${PN} += "${libdir}/libnnstreamer-edge-custom-test${SOLIBSDEV}"
 FILES:${PN}-dev += "${libdir}/libnnstreamer-edge${SOLIBSDEV}"
+
+BBCLASSEXTEND = "native nativesdk"
