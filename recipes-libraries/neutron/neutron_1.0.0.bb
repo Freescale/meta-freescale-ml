@@ -26,7 +26,7 @@ do_install () {
 
     # install header files
     install -d ${D}${includedir}/neutron
-    cp ${S}/${NEUTRON_TARGET}/include/* ${D}${includedir}/neutron
+    install -m 0644 ${S}/${NEUTRON_TARGET}/include/* ${D}${includedir}/neutron
 
     # install libraries
     install -d ${D}${libdir}
