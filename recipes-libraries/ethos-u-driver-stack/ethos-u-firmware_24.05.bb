@@ -29,7 +29,7 @@ do_install () {
     install -m 0644 ${S}/${ETHOS_U_FIRMWARE} ${D}${nonarch_base_libdir}/firmware/ethosu_firmware
 }
 
-FILES:${PN} = "${nonarch_base_libdir}/firmware/*"
+FILES:${PN} += "${nonarch_base_libdir}/firmware/*"
 INSANE_SKIP:${PN} = "arch"
 
 COMPATIBLE_MACHINE = "(mx93-nxp-bsp)"
