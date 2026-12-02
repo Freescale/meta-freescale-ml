@@ -29,7 +29,7 @@ SYSROOT_PREPROCESS_FUNCS:append:class-target = " rm_flatc_cmaketarget_for_target
 
 PACKAGE_BEFORE_PN = "${PN}-compiler"
 
-FILES:${PN}-compiler = "${bindir}"
+FILES:${PN}-compiler += "${bindir}"
 
 RDEPENDS:${PN}-compiler = "${PN}"
 RDEPENDS:${PN}-dev += "${PN}-compiler"
