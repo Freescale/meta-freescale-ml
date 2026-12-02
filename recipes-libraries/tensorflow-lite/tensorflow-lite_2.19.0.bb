@@ -90,27 +90,27 @@ do_install() {
     # install header files
     install -d ${D}${includedir}/tensorflow/lite
     cd ${S}/tensorflow/lite
-    cp --parents \
+    cp --parents --no-preserve=ownership \
         $(find . -name "*.h*") \
         ${D}${includedir}/tensorflow/lite
 
     install -d ${D}${includedir}/tensorflow/compiler/mlir/lite
     cd ${S}/tensorflow/compiler/mlir/lite
-    cp --parents \
+    cp --parents --no-preserve=ownership \
         $(find . -name "*.h*") \
         ${D}${includedir}/tensorflow/compiler/mlir/lite
 
     # install version.h from core
     install -d ${D}${includedir}/tensorflow/core/public
-    cp ${S}/tensorflow/core/public/version.h ${D}${includedir}/tensorflow/core/public
+    install -m 0644 ${S}/tensorflow/core/public/version.h ${D}${includedir}/tensorflow/core/public
 
     # install ctstring_internal.h from core
     install -d ${D}${includedir}/tensorflow/core/platform
-    cp ${S}/tensorflow/core/platform/ctstring_internal.h ${D}${includedir}/tensorflow/core/platform
+    install -m 0644 ${S}/tensorflow/core/platform/ctstring_internal.h ${D}${includedir}/tensorflow/core/platform
 
     # install ctstring_internal.h from tsl
     install -d ${D}${includedir}/tsl/platform
-    cp ${S}/third_party/xla/third_party/tsl/tsl/platform/ctstring_internal.h ${D}${includedir}/tsl/platform
+    install -m 0644 ${S}/third_party/xla/third_party/tsl/tsl/platform/ctstring_internal.h ${D}${includedir}/tsl/platform
 
     # install examples
     install -d ${D}${bindir}/${PN}-${PV}/examples
@@ -121,17 +121,17 @@ do_install() {
     install -m 0555 ${B}/tools/evaluation/inference_diff_run_eval ${D}${bindir}/${PN}-${PV}/examples
 
     # install label_image data
-    cp ${S}/tensorflow/lite/examples/label_image/testdata/grace_hopper.bmp ${D}${bindir}/${PN}-${PV}/examples
-    cp ${S}/tensorflow/lite/java/ovic/src/testdata/labels.txt ${D}${bindir}/${PN}-${PV}/examples
+    install -m 0644 ${S}/tensorflow/lite/examples/label_image/testdata/grace_hopper.bmp ${D}${bindir}/${PN}-${PV}/examples
+    install -m 0644 ${S}/tensorflow/lite/java/ovic/src/testdata/labels.txt ${D}${bindir}/${PN}-${PV}/examples
 
 
     # Install python example
     if ${@bb.utils.contains('PACKAGECONFIG', 'python-example', 'true', 'false', d)}; then
-        cp ${S}/tensorflow/lite/examples/python/label_image.py ${D}${bindir}/${PN}-${PV}/examples
+        install -m 0644 ${S}/tensorflow/lite/examples/python/label_image.py ${D}${bindir}/${PN}-${PV}/examples
     fi
 
     # Install mobilenet tflite file
-    cp ${UNPACKDIR}/mobilenet_*.tflite ${D}${bindir}/${PN}-${PV}/examples
+    install -m 0644 ${UNPACKDIR}/mobilenet_*.tflite ${D}${bindir}/${PN}-${PV}/examples
 
     # Install pip package
     install -d ${D}/${PYTHON_SITEPACKAGES_DIR}
