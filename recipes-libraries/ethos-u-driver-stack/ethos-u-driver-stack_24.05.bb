@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Drives the i.MX 93 Ethos-U NPU; target hardware only.
 SUMMARY = "The Linux driver stack for Arm(R) Ethos(TM)-U NPU"
 DESCRIPTION = "The Linux driver stack for Arm(R) Ethos(TM)-U provides an example of how a rich operating system like Linux can dispatch inferences to an Arm Cortex(R)-M subsystem, consisting of an Arm Cortex-M of choice and an Arm Ethos-U NPU."
 HOMEPAGE = "https://github.com/nxp-imx/ethos-u-driver-stack-imx"

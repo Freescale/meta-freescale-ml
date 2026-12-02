@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Configured per SoC; its host tools are tensorflow-lite-host-tools.
 # Copyright 2020-2025 NXP
 SUMMARY = "TensorFlow Lite C++ Library"
 DESCRIPTION = "TensorFlow Lite runtime for on-device inference: the C++ library and headers, its Python interpreter module, and the label_image, benchmark and evaluation tools"

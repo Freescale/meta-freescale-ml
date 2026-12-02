@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Installs a target example and its runtime deps, not PyTorch itself.
 # Copyright 2020-2024 NXP
 SUMMARY = "Tensors and Dynamic neural networks in Python with strong GPU acceleration"
 DESCRIPTION = "PyTorch is a Python package providing tensor computation with strong GPU acceleration and deep neural networks built on a tape-based autograd system. This recipe installs the example from the NXP pytorch-release repository and the runtime dependencies it needs, not the PyTorch wheel itself."

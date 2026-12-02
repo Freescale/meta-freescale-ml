@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Prebuilt i.MX 95/943 Neutron NPU firmware and driver; no host use.
 SUMMARY = "The firmware, library and converter for i.MX Neutron NPU"
 DESCRIPTION = "Prebuilt NXP software for the eIQ Neutron NPU of the i.MX 95 and i.MX 943: the NPU firmware, plus the static NeutronDriver library and headers that the TensorFlow Lite and LiteRT Neutron delegates build against. The SoC variant installed is selected by the machine."
 HOMEPAGE = "https://github.com/nxp-imx/neutron"

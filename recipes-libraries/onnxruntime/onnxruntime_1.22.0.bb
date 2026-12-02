@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Execution providers are chosen per SoC; built for the target only.
 # Copyright 2020-2026 NXP
 SUMMARY = "ONNX Runtime machine learning inference engine"
 DESCRIPTION = "cross-platform, high performance scoring engine for ML models"

@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Demos that run models on the i.MX 93 NPU; no host use.
 SUMMARY = "The eiq examples based on Tf-lite"
 DESCRIPTION = "Python demos of the NXP eIQ machine learning software that run TensorFlow Lite models for image classification, object detection, face recognition, gesture detection and driver monitoring, optionally offloaded to an NPU through an external delegate. The models are fetched at run time by download_models.py."
 HOMEPAGE = "https://github.com/nxp-imx/eiq-example"

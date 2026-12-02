@@ -17,3 +17,5 @@ CVE_PRODUCT = "google:flatbuffers"
 RDEPENDS:${PN} = "flatbuffers"
 
 inherit setuptools3
+
+BBCLASSEXTEND = "native nativesdk"

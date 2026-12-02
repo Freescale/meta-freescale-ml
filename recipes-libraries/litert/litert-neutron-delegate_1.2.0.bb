@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Delegate for the i.MX 95/943 Neutron NPU; target hardware only.
 # Copyright 2025 NXP
 SUMMARY = "LiteRT Neutron Delegate"
 DESCRIPTION = "LiteRT delegate that offloads supported operations to the NXP eIQ Neutron NPU"

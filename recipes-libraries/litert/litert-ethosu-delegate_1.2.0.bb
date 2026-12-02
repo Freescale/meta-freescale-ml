@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Delegate for the i.MX 93 Ethos-U NPU; target hardware only.
 # Copyright 2025 NXP
 SUMMARY = "LiteRT Ethos-U Delegate"
 DESCRIPTION = "LiteRT delegate that offloads supported operations to the Arm Ethos-U NPU through the Ethos-U driver stack"

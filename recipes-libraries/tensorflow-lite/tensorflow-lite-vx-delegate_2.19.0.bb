@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Delegate for the i.MX 8 GPU/NPU via OpenVX; target hardware only.
 # Copyright 2020-2025 NXP
 SUMMARY = "TensorFlow Lite VX Delegate"
 DESCRIPTION = "TensorFlow Lite delegate that offloads supported operations to the Vivante GPU or NPU through TIM-VX"

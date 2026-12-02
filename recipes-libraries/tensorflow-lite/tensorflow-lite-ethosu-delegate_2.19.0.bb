@@ -1,3 +1,5 @@
+# nooelint: oelint.var.bbclassextend
+# Delegate for the i.MX 93 Ethos-U NPU; target hardware only.
 # Copyright 2020-2025 NXP
 SUMMARY = "TensorFlow Lite Ethos-U Delegate"
 DESCRIPTION = "TensorFlow Lite delegate that offloads supported operations to the Arm Ethos-U NPU through the Ethos-U driver stack"
