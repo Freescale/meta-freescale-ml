@@ -30,6 +30,9 @@ do_install () {
 }
 
 FILES:${PN} += "${nonarch_base_libdir}/firmware/*"
+
+# The firmware is a 32-bit Arm ELF for the Cortex-M33, not the Cortex-A55 cores
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "arch"
 
 COMPATIBLE_MACHINE = "(mx93-nxp-bsp)"
