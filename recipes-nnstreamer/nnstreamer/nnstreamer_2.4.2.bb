@@ -197,18 +197,18 @@ RDEPENDS:${PN}-unittest = "\
     ssat \
 "
 
-# Libraries are unversioned, and the main package requires the symlink
-# /usr/lib/libnnstreamer.so -> /usr/lib64/gstreamer-1.0/libnnstreamer.so,
-# so disable QA dev-so
+# The subplugins link against the unversioned SONAME libnnstreamer.so, found
+# through the ${libdir} -> gstreamer-1.0/libnnstreamer.so symlink upstream installs
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN} = "dev-so"
-# The python3 package requires the symlink /usr/lib/python3.13/site-packages/nnstreamer_python.so,
-# so disable QA dev-so
+# Python imports the module through the site-packages/nnstreamer_python.so symlink
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-python3 = "dev-so"
-# The unittest package /usr/bin/unittest-nnstreamer/tests/libnnstreamer-edge-custom-test.so is correct,
-# so silence the QA error
+# The edge and query tests dlopen ./libnnstreamer-edge-custom-test.so from their
+# own directory, so the library and its debug file stay beside them
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-unittest = "libdir"
-# The dbg package requires /usr/bin/unittest-nnstreamer/tests/.debug/libnnstreamer-edge-custom-test.so,
-# so silence the QA error
+# nooelint: oelint.vars.insaneskip
 INSANE_SKIP:${PN}-dbg = "libdir"
 
 do_install:append() {
