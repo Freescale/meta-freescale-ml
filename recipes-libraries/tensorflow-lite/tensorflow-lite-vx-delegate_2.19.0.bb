@@ -10,6 +10,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=7d6260e4f3f6f85de05af9c8f87e6fb5"
 DEPENDS = "tensorflow-lite tensorflow-lite-host-tools-native tim-vx"
 
 require tensorflow-lite-${PV}.inc
+require tensorflow-lite-deps-${PV}.inc
 require recipes-libraries/xnnpack/xnnpack-kleidiai.inc
 
 TENSORFLOW_LITE_VX_DELEGATE_SRC ?= "git://github.com/nxp-imx/tflite-vx-delegate-imx.git;protocol=https"
@@ -18,6 +19,9 @@ SRCREV_vx = "5d7eb90dc208b4a9625d6a1ba7458a623894bc48"
 
 SRCREV_FORMAT = "vx_tf"
 
+# The CMake build's third-party sources come from their own hosts
+# (Eigen on gitlab.com, KleidiAI on gitlab.arm.com)
+# nooelint: oelint.vars.srcuridomains
 SRC_URI = "${TENSORFLOW_LITE_VX_DELEGATE_SRC};branch=${SRCBRANCH_vx};name=vx \
            ${TENSORFLOW_LITE_SRC};branch=${SRCBRANCH_tf};name=tf;destsuffix=tfgit \
 "
@@ -28,7 +32,6 @@ inherit python3native cmake
 
 EXTRA_OECMAKE = "-DCMAKE_SYSROOT=${PKG_CONFIG_SYSROOT_DIR}"
 EXTRA_OECMAKE += "\
-    -DFETCHCONTENT_FULLY_DISCONNECTED=OFF \
     -DTFLITE_HOST_TOOLS_DIR=${STAGING_BINDIR_NATIVE} \
     -DTIM_VX_INSTALL=${STAGING_DIR_HOST}/usr \
     -DFETCHCONTENT_SOURCE_DIR_TENSORFLOW=${UNPACKDIR}/tfgit \
@@ -38,13 +41,7 @@ EXTRA_OECMAKE += "\
 
 CXXFLAGS += "-fPIC"
 
-do_configure[network] = "1"
 do_configure:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-
     # There is no Fortran compiler in the toolchain, but bitbake sets this variable anyway
     # with unavailable binary.
     export FC=""

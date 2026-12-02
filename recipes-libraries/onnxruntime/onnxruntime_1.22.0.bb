@@ -18,6 +18,9 @@ SRC_URI = "${ONNXRUNTIME_SRC};branch=${SRCBRANCH} \
 ONNXRUNTIME_SRC ?= "gitsm://github.com/nxp-imx/onnxruntime-imx.git;protocol=https"
 SRCBRANCH = "lf-6.12.34_2.1.0"
 SRCREV = "868cb88cd799d12d201829d51f93c72365567957"
+SRCREV_FORMAT = "default"
+
+require onnxruntime-deps-${PV}.inc
 
 CVE_PRODUCT = "microsoft:onnxruntime"
 
@@ -26,13 +29,7 @@ inherit cmake python3native
 OECMAKE_SOURCEPATH = "${S}/cmake"
 OECMAKE_GENERATOR = "Unix Makefiles"
 
-# Notes:
-# Abseil:
-#   - FETCHCONTENT_FULLY_DISCONNECTED=OFF and do_configure:prepend() added to allow
-#     abseil build process (the issue was related to CMake not fetching sources)
-
 EXTRA_OECMAKE += "\
-    -DFETCHCONTENT_FULLY_DISCONNECTED=OFF \
     -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -Donnxruntime_BUILD_UNIT_TESTS=ON \
     -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON \
@@ -110,25 +107,6 @@ PACKAGECONFIG[java] = "-Donnxruntime_BUILD_JAVA=ON, -Donnxruntime_BUILD_JAVA=OFF
 PACKAGECONFIG[kleidiai] = "-Donnxruntime_USE_KLEIDIAI=ON, -Donnxruntime_USE_KLEIDIAI=OFF"
 PACKAGECONFIG[neutron] = "-Donnxruntime_USE_NEUTRON=ON, -Donnxruntime_USE_NEUTRON=OFF, neutron nlohmann-json"
 PACKAGECONFIG[vsinpu] = "-Donnxruntime_USE_VSINPU=ON, -Donnxruntime_USE_VSINPU=OFF, tim-vx"
-
-do_configure[network] = "1"
-do_configure:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-}
-
-do_compile[network] = "1"
-do_compile:prepend() {
-    if ${@bb.utils.contains('PACKAGECONFIG', 'python', 'true', 'false', d)}; then
-        # required to pull pybind11
-        export HTTP_PROXY=${http_proxy}
-        export HTTPS_PROXY=${https_proxy}
-        export http_proxy=${http_proxy}
-        export https_proxy=${https_proxy}
-    fi
-}
 
 SETUPTOOLS_SETUP_PATH = "${B}"
 

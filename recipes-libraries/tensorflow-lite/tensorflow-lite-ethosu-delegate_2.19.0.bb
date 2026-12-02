@@ -10,6 +10,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 DEPENDS = "ethos-u-driver-stack tensorflow-lite tensorflow-lite-host-tools-native"
 
 require tensorflow-lite-${PV}.inc
+require tensorflow-lite-deps-${PV}.inc
 require recipes-libraries/xnnpack/xnnpack-kleidiai.inc
 require recipes-libraries/tflite-delegate/tflite-delegate-abseil.inc
 
@@ -19,6 +20,9 @@ SRCREV_ethosu = "b6e7baa28be57196e14535e8a8c94a40c8f959eb"
 
 SRCREV_FORMAT = "ethosu_tf"
 
+# The CMake build's third-party sources come from their own hosts
+# (Eigen on gitlab.com, KleidiAI on gitlab.arm.com)
+# nooelint: oelint.vars.srcuridomains
 SRC_URI = "${TENSORFLOW_LITE_ETHOSU_DELEGATE_SRC};branch=${SRCBRANCH_ethosu};name=ethosu \
            ${TENSORFLOW_LITE_SRC};branch=${SRCBRANCH_tf};name=tf;destsuffix=tfgit \
            file://0001-ethosu_drv.h-Fix-gcc15-build-issues.patch \
@@ -30,7 +34,6 @@ inherit python3native cmake
 
 EXTRA_OECMAKE = "-DCMAKE_SYSROOT=${PKG_CONFIG_SYSROOT_DIR}"
 EXTRA_OECMAKE += "\
-    -DFETCHCONTENT_FULLY_DISCONNECTED=OFF \
     -DTFLITE_HOST_TOOLS_DIR=${STAGING_BINDIR_NATIVE} \
     -DFETCHCONTENT_SOURCE_DIR_TENSORFLOW=${UNPACKDIR}/tfgit \
     -DTFLITE_LIB_LOC=${STAGING_DIR_HOST}${libdir}/libtensorflow-lite.so \
@@ -39,13 +42,7 @@ EXTRA_OECMAKE += "\
 
 CXXFLAGS += "-fPIC"
 
-do_configure[network] = "1"
 do_configure:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-
     # There is no Fortran compiler in the toolchain, but bitbake sets this variable anyway
     # with unavailable binary.
     export FC=""

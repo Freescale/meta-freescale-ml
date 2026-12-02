@@ -21,6 +21,7 @@ DEPENDS = "\
 "
 
 require tensorflow-lite-${PV}.inc
+require tensorflow-lite-deps-${PV}.inc
 require recipes-libraries/xnnpack/xnnpack-kleidiai.inc
 SRC_URI = "\
     ${TENSORFLOW_LITE_SRC};branch=${SRCBRANCH_tf};name=tf \
@@ -49,7 +50,6 @@ PACKAGECONFIG[python-example] = ",,,python3-pillow"
 
 EXTRA_OECMAKE = "\
     -DCMAKE_SYSROOT=${PKG_CONFIG_SYSROOT_DIR} \
-    -DFETCHCONTENT_FULLY_DISCONNECTED=OFF \
     -DTFLITE_EVAL_TOOLS=on \
     -DTFLITE_HOST_TOOLS_DIR=${STAGING_BINDIR_NATIVE} \
     -DTFLITE_BUILD_SHARED_LIB=on \
@@ -65,13 +65,7 @@ EXTRA_OECMAKE_BUILD = "benchmark_model label_image"
 
 CXXFLAGS += "-fPIC"
 
-do_configure[network] = "1"
 do_configure:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-
     # There is no Fortran compiler in the toolchain, but bitbake sets this variable anyway
     # with unavailable binary.
     export FC=""

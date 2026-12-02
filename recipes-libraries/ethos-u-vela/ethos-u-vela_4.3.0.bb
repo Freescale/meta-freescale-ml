@@ -17,14 +17,6 @@ CVE_PRODUCT = "arm:ethos-u-vela"
 
 inherit setuptools3
 
-do_compile[network] = "1"
-do_compile:prepend() {
-    export HTTP_PROXY=${http_proxy}
-    export HTTPS_PROXY=${https_proxy}
-    export http_proxy=${http_proxy}
-    export https_proxy=${https_proxy}
-}
-
 RDEPENDS:${PN} += "python3-flatbuffers python3-lxml python3-numpy"
 
 COMPATIBLE_MACHINE = "(mx93-nxp-bsp)"
