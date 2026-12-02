@@ -19,6 +19,9 @@ inherit setuptools3
 
 RDEPENDS:${PN} += "python3-flatbuffers python3-lxml python3-numpy"
 
-COMPATIBLE_MACHINE = "(mx93-nxp-bsp)"
+# Models compile on any host; on a target, only the i.MX 93 has an Ethos-U
+COMPATIBLE_MACHINE:class-target = "(mx93-nxp-bsp)"
 
 INSANE_SKIP:${PN} = "already-stripped"
+
+BBCLASSEXTEND = "native nativesdk"
