@@ -125,32 +125,32 @@ FILES:${PN} += "\
     ${libdir}/gstreamer-1.0/lib*${SOLIBS} \
 "
 
-FILES:${PN}-flatbuf = "\
+FILES:${PN}-flatbuf += "\
     ${libdir}/nnstreamer/converters/libnnstreamer_converter_flatbuf.so \
     ${libdir}/nnstreamer/converters/libnnstreamer_converter_flexbuf.so \
     ${libdir}/nnstreamer/decoders/libnnstreamer_decoder_flatbuf.so \
     ${libdir}/nnstreamer/decoders/libnnstreamer_decoder_flexbuf.so \
 "
 
-FILES:${PN}-grpc = "\
+FILES:${PN}-grpc += "\
     ${libdir}/gstreamer-1.0/libnnstreamer-grpc.so \
 "
 
-FILES:${PN}-grpc-flatbuf = "\
+FILES:${PN}-grpc-flatbuf += "\
     ${libdir}/libnnstreamer_grpc_flatbuf.so \
 "
 
-FILES:${PN}-grpc-protobuf = "\
+FILES:${PN}-grpc-protobuf += "\
     ${libdir}/libnnstreamer_grpc_protobuf.so \
 "
 
-FILES:${PN}-protobuf = "\
+FILES:${PN}-protobuf += "\
     ${libdir}/nnstreamer/converters/libnnstreamer_converter_protobuf.so \
     ${libdir}/nnstreamer/decoders/libnnstreamer_decoder_protobuf.so \
     ${libdir}/libnnstreamer_protobuf.so \
 "
 
-FILES:${PN}-python3 = "\
+FILES:${PN}-python3 += "\
     ${libdir}/nnstreamer/converters/libnnstreamer_converter_python3.so \
     ${libdir}/nnstreamer/decoders/libnnstreamer_decoder_python3.so \
     ${libdir}/nnstreamer/filters/libnnstreamer_filter_python3.so \
@@ -158,19 +158,19 @@ FILES:${PN}-python3 = "\
     ${PYTHON_SITEPACKAGES_DIR}/nnstreamer_python.so \
 "
 
-FILES:${PN}-query = "\
+FILES:${PN}-query += "\
     ${libdir}/gstreamer-1.0/libgstedge.so \
 "
 
-FILES:${PN}-tensorflow-lite = "\
+FILES:${PN}-tensorflow-lite += "\
     ${libdir}/nnstreamer/filters/libnnstreamer_filter_tensorflow2-lite.so \
 "
 
-FILES:${PN}-tvm = "\
+FILES:${PN}-tvm += "\
     ${libdir}/nnstreamer/filters/libnnstreamer_filter_tvm.so \
 "
 
-FILES:${PN}-unittest = "\
+FILES:${PN}-unittest += "\
     ${bindir}/unittest-nnstreamer/* \
     ${libdir}/libnnstreamer_unittest_util.so \
     ${libdir}/libcppfilter_test.so \
