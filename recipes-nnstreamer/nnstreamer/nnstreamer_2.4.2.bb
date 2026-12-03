@@ -27,6 +27,7 @@ SRC_URI = "git://github.com/nnstreamer/nnstreamer.git;branch=prod/tizen-9.0;prot
            file://0001-meson.build-Fix-include-path-for-numpy-YOCIMX-8735.patch \
            file://0001-rgb888_support_nnstreamer.patch \
            file://0001-Fix-libnnstreamer_customfilter_passthrough.so-path.patch \
+           file://0001-meson-Look-for-the-flatbuffers-header-with-tensorflo.patch \
 "
 SRCREV = "9cf11e0768892636622480fe1b5fc042b5a224ad"
 
@@ -82,7 +83,7 @@ PACKAGECONFIG[query] = "\
 PACKAGECONFIG[tensorflow-lite] = "\
     -Dtflite2-support=enabled, \
     -Dtflite2-support=disabled, \
-    tensorflow-lite flatbuffers, \
+    tensorflow-lite, \
     ,,\
 "
 
