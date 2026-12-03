@@ -3,4 +3,4 @@
  Version: @version@
  Requires:
  Libs: -L@libdir@ -ltensorflow-lite -lrt
- Cflags: -I@includedir@
+ Cflags: -I@includedir@/tensorflow-lite-flatbuffers -I@includedir@

@@ -11,7 +11,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=4158a261ca7f2525513e31ba9c50ae98"
 
 DEPENDS = "\
     ${BPN}-host-tools-native \
-    flatbuffers \
     jpeg \
     python3 \
     python3-numpy-native \
@@ -99,6 +98,13 @@ do_install() {
     cp --parents --no-preserve=ownership \
         $(find . -name "*.h*") \
         ${D}${includedir}/tensorflow/compiler/mlir/lite
+
+    # The generated schema headers static_assert the exact FlatBuffers
+    # release they came from: ship that release's headers, the copy the
+    # library is built with, where only tensorflow2-lite.pc points
+    install -d ${D}${includedir}/tensorflow-lite-flatbuffers
+    cp -r --no-preserve=ownership ${TFLITE_DEPS_DIR}/flatbuffers/include/flatbuffers \
+        ${D}${includedir}/tensorflow-lite-flatbuffers
 
     # install version.h from core
     install -d ${D}${includedir}/tensorflow/core/public
