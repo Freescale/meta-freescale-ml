@@ -24,10 +24,12 @@ ML_NNSTREAMER_PKGS:mx8-nxp-bsp:imxgpu = "${ML_NNSTREAMER_PKGS_LIST}"
 ML_NNSTREAMER_PKGS:mx8mp-nxp-bsp = "${ML_NNSTREAMER_PKGS_LIST} nnstreamer-tvm nnstreamer-unittest"
 ML_NNSTREAMER_PKGS:mx9-nxp-bsp = "${ML_NNSTREAMER_PKGS_LIST}"
 
-# i.MX8MP uses nnshark - other i.MX8/9 use raw gstshark
+# i.MX8MP uses nnshark - other i.MX8/9 use raw gstshark. nnshark needs
+# libgpuperfcnt from meta-imx-sdk, so without that layer i.MX8MP uses
+# gstshark too.
 ML_GST_PROFILER = ""
 ML_GST_PROFILER:mx8-nxp-bsp = "gst-shark"
-ML_GST_PROFILER:mx8mp-nxp-bsp = "nnshark"
+ML_GST_PROFILER:mx8mp-nxp-bsp = "${@bb.utils.contains('BBFILE_COLLECTIONS', 'fsl-sdk-release', 'nnshark', 'gst-shark', d)}"
 ML_GST_PROFILER:mx9-nxp-bsp = "gst-shark"
 
 # These packages don't require any acceleration
