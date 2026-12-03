@@ -7,7 +7,7 @@ BUGTRACKER = "https://github.com/Freescale/meta-freescale-ml/issues"
 SECTION = "base"
 LICENSE = "MIT"
 
-PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
 inherit packagegroup
 

@@ -163,7 +163,7 @@ do_install:append() {
 }
 
 # Make the package arch SOC-specific since the recipe now builds with SOC-specific configuration:
-PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
 # A separate tests package for the test binaries not appearing in the main package
 PACKAGE_BEFORE_PN = "${PN}-tests"
