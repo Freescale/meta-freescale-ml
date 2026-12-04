@@ -102,7 +102,7 @@ EXTRA_OEMESON += "\
 # FIXME: Remove this when the source warnings are fixed
 CFLAGS += "-Wno-error"
 
-PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
 PACKAGES =+ "\
     ${PN}-unittest \
