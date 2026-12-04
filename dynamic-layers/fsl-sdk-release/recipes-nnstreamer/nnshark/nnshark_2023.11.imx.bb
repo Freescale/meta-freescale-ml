@@ -36,7 +36,7 @@ do_configure:prepend() {
     sh autogen.sh --noconfigure
 }
 
-PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
 FILES:${PN} += "\
     ${libdir}/gstreamer-1.0/libgstsharktracers.so  \

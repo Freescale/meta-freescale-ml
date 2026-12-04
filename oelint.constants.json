@@ -9,6 +9,7 @@
     "replacements": {
         "distros": [],
         "machines": [
+            "imx-generic-bsp",
             "imxgpu",
             "imxgpu3d",
             "mx8-nxp-bsp",

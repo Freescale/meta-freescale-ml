@@ -10,7 +10,6 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 DEPENDS = "\
-    flatbuffers \
     jpeg \
     python3 \
     python3-numpy-native \
@@ -85,7 +84,7 @@ do_install() {
     chown -R root:root ${D}
 }
 
-PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
 FILES:${PN} += "${libdir}/python*"
 
