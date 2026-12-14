@@ -38,6 +38,9 @@ do_configure:prepend() {
 
 PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
+# libgpuperfcnt reads the counters of the i.MX GPUs.
+COMPATIBLE_MACHINE = "(imxgpu)"
+
 FILES:${PN} += "\
     ${libdir}/gstreamer-1.0/libgstsharktracers.so  \
     ${libdir}/gstreamer-1.0/libgstsharktracers.la \
