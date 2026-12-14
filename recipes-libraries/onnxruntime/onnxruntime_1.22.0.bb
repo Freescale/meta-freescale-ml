@@ -123,8 +123,6 @@ do_compile:append() {
         mkdir -p ${B}/docs/python && cp ${S}/docs/python/README.rst ${B}/docs/python
 
         setuptools3_do_compile
-
-        git config --global --add safe.directory ${WORKDIR}/build/pybind11/src/pybind11
     fi
 }
 
@@ -157,7 +155,6 @@ do_install:append() {
     if ${@bb.utils.contains('PACKAGECONFIG', 'python', 'true', 'false', d)}; then
         setuptools3_do_install
         find ${D}/${PYTHON_SITEPACKAGES_DIR} -type d -name "__pycache__" -exec rm -Rf {} +
-        git config --global --unset-all safe.directory ${TMPDIR}/.*/${PN}/.*/build/pybind11/src/pybind11
     fi
     rm ${D}/${PYTHON_SITEPACKAGES_DIR}/${PN}/capi/libonnxruntime.so*
 }
