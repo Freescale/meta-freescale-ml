@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Luciano Dittgen <luciano.dittgen@ossystems.tech>
+Date: Thu, 3 Dec 2026 17:30:11 -0300
+Subject: [PATCH] meson: Look for the flatbuffers header with
+ tensorflow2-lite's flags
+
+The tensorflow2-lite subplugin needs the FlatBuffers headers its
+TensorFlow Lite was generated against, and a TensorFlow Lite package can
+ship them where only its pkg-config file points, as Tizen's does. The
+header check ignored those flags, so it only found headers installed in
+the default include path, which may be another FlatBuffers release.
+
+Check with the subplugin's dependency, as the delegate checks below
+already do.
+
+Upstream-Status: Pending
+Signed-off-by: Luciano Dittgen <luciano.dittgen@ossystems.tech>
+---
+ ext/nnstreamer/tensor_filter/meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ext/nnstreamer/tensor_filter/meson.build b/ext/nnstreamer/tensor_filter/meson.build
+index 521d176b..7a7f3dfb 100644
+--- a/ext/nnstreamer/tensor_filter/meson.build
++++ b/ext/nnstreamer/tensor_filter/meson.build
+@@ -186,7 +186,7 @@ if tflite2_support_is_available
+ 
+   # check flatbuffers header
+   ## Note that tizen tflite package has its own flatbuffers header internally.
+-  if build_platform != 'tizen' and not cxx.check_header('flatbuffers/flatbuffers.h')
++  if build_platform != 'tizen' and not cxx.check_header('flatbuffers/flatbuffers.h', dependencies : tflite2_support_deps)
+     error('flatbuffers header files are required to build tensorflow2-lite subplugin. Please install compatible version for tensorflow-lite library. Or disable tflite2-support in meson_options.txt')
+   endif
+ 
