@@ -2,8 +2,6 @@
 
 This file lists all licenses used by recipes in the meta-freescale-ml layer.
 
-./recipes-devtools/flatbuffers/flatbuffers_24.3.25.bb: LICENSE = "Apache-2.0"
-./recipes-devtools/flatbuffers/python3-flatbuffers_24.3.25.bb: LICENSE = "Apache-2.0"
 ./recipes-fsl/packagegroups/packagegroup-fsl-ml.bb: LICENSE = "MIT"
 ./recipes-libraries/eiq-examples/eiq-examples_git.bb: LICENSE = "Apache-2.0"
 ./recipes-libraries/ethos-u-driver-stack/ethos-u-driver-stack_24.05.bb: LICENSE = "Apache-2.0"
