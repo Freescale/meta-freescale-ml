@@ -85,7 +85,7 @@ do_install() {
     chown -R root:root ${D}
 }
 
-PACKAGE_ARCH = "${MACHINE_SOCARCH}"
+PACKAGE_ARCH:imx-generic-bsp = "${MACHINE_SOCARCH}"
 
 FILES:${PN} += "${libdir}/python*"
 
