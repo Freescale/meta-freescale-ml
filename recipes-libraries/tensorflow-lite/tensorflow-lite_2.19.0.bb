@@ -177,4 +177,6 @@ RDEPENDS_OPENCL:mx8mm-nxp-bsp = ""
 # SSTATE_ALLOW_OVERLAP_FILES = "${D}${includedir}"
 SSTATE_ALLOW_OVERLAP_FILES = "/"
 
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_DEBUG_SPLIT = True

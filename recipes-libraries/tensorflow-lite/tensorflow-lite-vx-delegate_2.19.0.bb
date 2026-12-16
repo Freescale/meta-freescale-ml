@@ -66,7 +66,9 @@ do_install() {
 
 }
 
-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+# A boolean for BitBake; oelint-adv 9.11.2 does not know unquoted booleans.
+# nooelint: oelint.vars.valuequoted
+INHIBIT_PACKAGE_DEBUG_SPLIT = True
 
 # Output library is unversioned
 SOLIBS = ".so"
