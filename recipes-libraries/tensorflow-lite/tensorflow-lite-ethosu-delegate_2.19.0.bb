@@ -1,21 +1,22 @@
-# Copyright 2020-2025 NXP
+# Copyright 2020-2026 NXP
 DESCRIPTION = "TensorFlow Lite Ethos-u Delegate"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
-DEPENDS = "tensorflow-lite ethos-u-driver-stack tensorflow-lite-host-tools-native"
+DEPENDS = "tensorflow-lite ethos-u-driver-stack ethos-u-vela tensorflow-lite-host-tools-native"
+
+RDEPENDS:${PN} += "tensorflow-lite ethos-u-vela"
 
 require tensorflow-lite-${PV}.inc
 
 TENSORFLOW_LITE_ETHOSU_DELEGATE_SRC ?= "git://github.com/nxp-imx/tflite-ethosu-delegate-imx.git;protocol=https" 
-SRCBRANCH_ethosu = "lf-6.12.34_2.1.0"
-SRCREV_ethosu = "b6e7baa28be57196e14535e8a8c94a40c8f959eb"
+SRCBRANCH_ethosu = "lf-6.18.54_2.2.0"
+SRCREV_ethosu = "8838e02276ada9e3c56281a37665aa80036b43bb"
 
 SRCREV_FORMAT = "ethosu_tf"
 
 SRC_URI = "${TENSORFLOW_LITE_ETHOSU_DELEGATE_SRC};branch=${SRCBRANCH_ethosu};name=ethosu \
            ${TENSORFLOW_LITE_SRC};branch=${SRCBRANCH_tf};name=tf;destsuffix=tfgit \
-           file://0001-ethosu_drv.h-Fix-gcc15-build-issues.patch \
 "
 
 inherit python3native cmake
