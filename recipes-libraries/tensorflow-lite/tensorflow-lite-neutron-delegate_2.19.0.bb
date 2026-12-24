@@ -1,4 +1,4 @@
-# Copyright 2023-2025 NXP
+# Copyright 2023-2026 NXP
 DESCRIPTION = "TensorFlow Lite Neutron Delegate"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=86d3f3a95c324c9479bd8986968f4327"
@@ -8,8 +8,8 @@ DEPENDS = "tensorflow-lite neutron tensorflow-lite-host-tools-native"
 require tensorflow-lite-${PV}.inc
 
 NEUTRON_DELEGATE_SRC ?= "git://github.com/nxp-imx/tflite-neutron-delegate.git;protocol=https"
-SRCBRANCH_neutron = "lf-6.12.34_2.1.0"
-SRCREV_neutron = "be8bf3997c70247bf46649f2304209fef82d4802"
+SRCBRANCH_neutron = "lf-6.18.54_2.2.0"
+SRCREV_neutron = "96706bf6a038c3d95b8155c44752457261adb54c"
 
 SRCREV_FORMAT = "neutron_tf"
 
