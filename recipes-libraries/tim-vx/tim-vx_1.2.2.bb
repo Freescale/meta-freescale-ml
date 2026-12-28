@@ -7,11 +7,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=a223f028c6a73fd2bd9223b79a38dcf6"
 
 DEPENDS = "imx-gpu-viv"
 
-SRC_URI = "${TIM_VX_SRC};branch=${SRCBRANCH} \
-           file://0001-permute_vector.h-Fix-GCC-15-build-issue.patch"
+SRC_URI = "${TIM_VX_SRC};branch=${SRCBRANCH}"
 TIM_VX_SRC ?= "git://github.com/nxp-imx/tim-vx-imx.git;protocol=https"
-SRCBRANCH = "lf-6.12.34_2.1.0"
-SRCREV = "81d8d14cef8a8fe6987b2ae27eddd6c87bbaff81"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "958aef13f97b7e17fdc761da44e30a5d98decc9f"
 
 inherit cmake
 
