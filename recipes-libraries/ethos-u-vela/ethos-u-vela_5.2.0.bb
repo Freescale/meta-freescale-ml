@@ -1,4 +1,4 @@
-# Copyright 2023-2025 NXP
+# Copyright 2023-2026 NXP
 DESCRIPTION = "The vela tool is used to compile a TensorFlow Lite for \
 Microcontrollers neural network model into an optimised version that \
 can run on an embedded system containing an Arm Ethos-U NPU"
@@ -8,8 +8,8 @@ DEPENDS = "flatbuffers python3-numpy python3-lxml python3-numpy-native"
 
 SRC_URI = "${VELA_SRC};branch=${SRCBRANCH}"
 VELA_SRC ?= "git://github.com/nxp-imx/ethos-u-vela.git;protocol=https"
-SRCBRANCH = "lf-6.12.34_2.1.0"
-SRCREV = "7c3791e2b659fc3a11e28b2bbc5635bba05434e9"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "ec08ef7e6ca05c2f113f80d0d089232800a9288b"
 
 inherit setuptools3
 
@@ -21,8 +21,21 @@ do_compile:prepend() {
     export https_proxy=${https_proxy}
 }
 
+do_install:append() {
+    # install libregor to libdir instead of ${PYTHON_DIR}
+    install -d ${D}${libdir}
+    rm ${D}${libdir}/${PYTHON_DIR}${PYTHON_ABI}/site-packages/ethosu/libregor*
+    for lib in $(find ${B} -name "libregor*"); do
+        cp -a --no-preserve=ownership $lib ${D}${libdir}
+    done
+
+    # install headers
+    install -d ${D}${includedir}
+    install -m 0644 ${S}/ethosu/regor/include/regor.h ${D}${includedir}
+}
+
 RDEPENDS:${PN} += "python3-flatbuffers python3-numpy python3-lxml"
 
-COMPATIBLE_MACHINE = "(mx93-nxp-bsp)"
-
 INSANE_SKIP:${PN} = "already-stripped"
+
+BBCLASSEXTEND = "native nativesdk"

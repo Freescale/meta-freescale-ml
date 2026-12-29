@@ -1,4 +1,4 @@
-# Copyright 2020-2025 NXP
+# Copyright 2020-2026 NXP
 DESCRIPTION = "TensorFlow Lite VX Delegate"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=7d6260e4f3f6f85de05af9c8f87e6fb5"
@@ -8,8 +8,8 @@ DEPENDS = "tensorflow-lite tim-vx tensorflow-lite-host-tools-native"
 require tensorflow-lite-${PV}.inc
 
 TENSORFLOW_LITE_VX_DELEGATE_SRC ?= "git://github.com/nxp-imx/tflite-vx-delegate-imx.git;protocol=https" 
-SRCBRANCH_vx = "lf-6.12.34_2.1.0"
-SRCREV_vx = "5d7eb90dc208b4a9625d6a1ba7458a623894bc48"
+SRCBRANCH_vx = "lf-6.18.54_2.2.0"
+SRCREV_vx = "4a48d3ba679ae49470758c702ebc0db9698244a2"
 
 SRCREV_FORMAT = "vx_tf"
 

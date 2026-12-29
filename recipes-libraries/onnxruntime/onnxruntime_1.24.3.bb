@@ -1,4 +1,4 @@
-# Copyright 2020-2025 NXP
+# Copyright 2020-2026 NXP
 DESCRIPTION = "cross-platform, high performance scoring engine for ML models"
 SECTION = "devel"
 LICENSE = "MIT & Apache-2.0"
@@ -10,11 +10,10 @@ DEPENDS = "libpng zlib"
 
 inherit setuptools3
 
-SRC_URI = "${ONNXRUNTIME_SRC};branch=${SRCBRANCH} \
-           file://0001-optimizer_api.h-Fix-gcc15-build-issues.patch"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "466793c586b5a80050fdda85cfdcd94d02437b14"
+SRC_URI = "${ONNXRUNTIME_SRC};branch=${SRCBRANCH}"
 ONNXRUNTIME_SRC ?= "gitsm://github.com/nxp-imx/onnxruntime-imx.git;protocol=https"
-SRCBRANCH = "lf-6.12.34_2.1.0"
-SRCREV = "868cb88cd799d12d201829d51f93c72365567957"
 
 inherit cmake python3native
 
@@ -32,6 +31,7 @@ EXTRA_OECMAKE += "\
     -Donnxruntime_BUILD_UNIT_TESTS=ON \
     -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DCMAKE_CXX_FLAGS='-I${B}' \
 "
 
 PYTHON_DEPENDS = "\
@@ -55,10 +55,14 @@ PYTHON_RDEPENDS = "\
 
 PACKAGECONFIG ?= "crosscompiling sharedlib python kleidiai ${PACKAGECONFIG_NPU}"
 PACKAGECONFIG_NPU                    = ""
-PACKAGECONFIG_NPU:mx95-nxp-bsp       = "neutron"
+PACKAGECONFIG_NPU:mx95-nxp-bsp       = "neutron bmm"
+PACKAGECONFIG_NPU:mx952-nxp-bsp      = "neutron"
+PACKAGECONFIG_NPU:mx943-nxp-bsp      = "neutron"
+PACKAGECONFIG_NPU:mx937-nxp-bsp      = "neutron"
 PACKAGECONFIG_NPU:mx8-nxp-bsp:imxgpu = "vsinpu"
 PACKAGECONFIG_NPU:mx8mm-nxp-bsp      = ""
 
+PACKAGECONFIG[bmm] = "-DNEUTRON_HAS_DRIVER_BMM=ON,-DNEUTRON_HAS_DRIVER_BMM=OFF"
 PACKAGECONFIG[nsync] = "-Donnxruntime_USE_NSYNC=ON, -Donnxruntime_USE_NSYNC=OFF"
 PACKAGECONFIG[prebuilt] = "-Donnxruntime_USE_PREBUILT_PB=ON, -Donnxruntime_USE_PREBUILT_PB=OFF"
 PACKAGECONFIG[openmp] = "-Donnxruntime_USE_OPENMP=ON, -Donnxruntime_USE_OPENMP=OFF"
@@ -137,6 +141,8 @@ do_compile:append() {
         mkdir -p ${B}/docs/python && cp ${S}/docs/python/README.rst ${B}/docs/python
 
         setuptools3_do_compile
+
+        git config --global --add safe.directory ${WORKDIR}/build/pybind11/src/pybind11
     fi
 }
 
@@ -162,6 +168,7 @@ do_install:append() {
     # Install test binaries and data in test package
     install -d ${D}${bindir}/${BP}/tests
     install -m 0744 ${B}/libcustom_op_library.so ${D}${bindir}/${BP}/tests
+    install -m 0644 ${B}/libonnxruntime_runtime_path_test_shared_library.so ${D}${bindir}/${BP}/tests
     install -m 0744 ${B}/onnxruntime_global_thread_pools_test ${D}${bindir}/${BP}/tests
     install -m 0744 ${B}/onnxruntime_mlas_test ${D}${bindir}/${BP}/tests
     install -m 0744 ${B}/onnxruntime_shared_lib_test ${D}${bindir}/${BP}/tests
@@ -171,8 +178,12 @@ do_install:append() {
     if ${@bb.utils.contains('PACKAGECONFIG', 'python', 'true', 'false', d)}; then
         setuptools3_do_install
         find ${D}/${PYTHON_SITEPACKAGES_DIR} -type d -name "__pycache__" -exec rm -Rf {} +
+        git config --global --unset-all safe.directory ${TMPDIR}/.*/${PN}/.*/build/pybind11/src/pybind11
     fi
     rm ${D}/${PYTHON_SITEPACKAGES_DIR}/${PN}/capi/libonnxruntime.so*
+   
+    # Copy label_image_onnx.py tool from onnxruntime-imx repo
+    cp ${S}/onnxruntime/core/providers/neutron/tools/label_image_onnx.py ${D}${bindir}/${BP}/
 }
 
 # Make the package arch SOC-specific since the recipe now builds with SOC-specific configuration:
@@ -184,7 +195,7 @@ RDEPENDS:${PN}:remove:class-target = " \
     ${@bb.utils.contains('PACKAGECONFIG', 'python', '', '${PYTHON_PN}-core', d)}"
 
 # libonnxruntime_providers_shared.so is being packaged into -dev which is intended
-INSANE_SKIP:${PN}-dev += "dev-elf"
+INSANE_SKIP:${PN}-dev += "dev-elf buildpaths"
 
 # A separate tests package for the test binaries not appearing in the main package
 PACKAGE_BEFORE_PN = "${PN}-tests"
@@ -192,5 +203,8 @@ FILES:${PN}-tests = "${bindir}/${BP}/tests/*"
 
 # libcustom_op_library.so is in bindir, which is intended;
 # onnxruntime_shared_lib_test requires the shlib to be in the same directory as testdata to run properly
-INSANE_SKIP:${PN}-tests += "libdir"
-INSANE_SKIP:${PN}-dbg += "libdir"
+INSANE_SKIP:${PN}-tests += "libdir buildpaths"
+INSANE_SKIP:${PN}-dbg += "libdir buildpaths"
+
+INSANE_SKIP:${PN} += "buildpaths"
+

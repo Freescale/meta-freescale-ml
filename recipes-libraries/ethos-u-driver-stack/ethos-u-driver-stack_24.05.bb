@@ -8,11 +8,10 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=e3fc50a88d0a364313df4b21ef20c29e"
 
 DEPENDS = "flatbuffers python3-pybind11 python3-pybind11-native"
 
-SRC_URI = "${ETHOS_U_SRC};branch=${SRCBRANCH} \
-           file://0001-ethosu.hpp-Fix-gcc15-build-issues.patch"
+SRC_URI = "${ETHOS_U_SRC};branch=${SRCBRANCH}"
 ETHOS_U_SRC ?= "git://github.com/nxp-imx/ethos-u-driver-stack-imx.git;protocol=https"
-SRCBRANCH = "lf-6.12.34_2.1.0"
-SRCREV = "caf5daf63fc2a69733eb92387ba69bef033926b3"
+SRCBRANCH = "lf-6.18.54_2.2.0"
+SRCREV = "89a481fb38cec39fc40b5e3f7c940d968993a003"
 
 inherit cmake setuptools3
 

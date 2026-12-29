@@ -1,5 +1,5 @@
-# Copyright 2020-2025 NXP
+# Copyright 2020-2026 NXP
 
 TENSORFLOW_LITE_SRC ?= "git://github.com/nxp-imx/tensorflow-imx.git;protocol=https"
-SRCBRANCH_tf = "lf-6.12.34_2.1.0"
-SRCREV_tf = "b1efee535703aa620b542fc9a3cd1fea23ea8baa"
+SRCBRANCH_tf = "lf-6.18.54_2.2.0"
+SRCREV_tf = "7d5c73eca2e8bead19b975820944fea7aaf6c8ee"
