@@ -13,6 +13,8 @@ DEPENDS = "flatbuffers python3-numpy-native python3-pip-native python3-wheel-nat
 require litert-${PV}.inc
 
 SRC_URI = "${LITERT_SRC};branch=${SRCBRANCH_litert};name=litert \
+           file://0001-cmake-Allow-using-staged-OpenCL-headers.patch \
+           file://0002-cmake-Allow-using-staged-Vulkan-headers.patch \
            ${SRC_URI_DEPS} \
 "
 SRCREV_FORMAT = "litert_${SRCREV_FORMAT_DEPS}"
@@ -25,7 +27,7 @@ PACKAGECONFIG_NEUTRON               = ""
 PACKAGECONFIG_NEUTRON:mx943-nxp-bsp = "neutron"
 PACKAGECONFIG_NEUTRON:mx95-nxp-bsp  = "neutron"
 
-PACKAGECONFIG[gpu] = "-DLITERT_ENABLE_GPU=on,-DLITERT_ENABLE_GPU=off, opencl-headers virtual/libopencl1,"
+PACKAGECONFIG[gpu] = "-DLITERT_ENABLE_GPU=on,-DLITERT_ENABLE_GPU=off,opencl-headers vulkan-headers virtual/libopencl1"
 PACKAGECONFIG[neutron] = "-DLITERT_ENABLE_NXP_NEUTRON=ON,-DLITERT_ENABLE_NXP_NEUTRON=OFF,neutron"
 
 OECMAKE_SOURCEPATH = "${S}/litert"
@@ -49,22 +51,13 @@ EXTRA_OECMAKE = " \
 CXXFLAGS += "-fPIC -ffile-prefix-map=${WORKDIR}="
 
 LITERT_GPU_SRC_URI = " \
-    git://github.com/KhronosGroup/OpenCL-Headers.git;protocol=https;branch=main;rev=dcd5bede6859d26833cd85f0d6bbcee7382dc9b3;name=openclheaders;destsuffix=${BP}/deps/opencl_headers \
-    git://github.com/KhronosGroup/Vulkan-Headers.git;protocol=https;branch=main;rev=32c07c0c5334aea069e518206d75e002ccd85389;name=vulkanheaders;destsuffix=${BP}/deps/vulkan_headers \
     git://github.com/KhronosGroup/OpenGL-Registry.git;protocol=https;branch=main;rev=0cb0880d91581d34f96899c86fc1bf35627b4b81;name=openglheaders;destsuffix=${BP}/deps/opengl_headers \
 "
 SRC_URI:append = " ${@bb.utils.contains('PACKAGECONFIG', 'gpu', d.getVar('LITERT_GPU_SRC_URI'), '', d)}"
-SRCREV_FORMAT:append = "${@bb.utils.contains('PACKAGECONFIG', 'gpu', '_openclheaders_vulkanheaders_openglheaders', '', d)}"
-
-LITERT_GPU_LIC_FILES_CHKSUM = " \
-    file://deps/opencl_headers/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
-    file://deps/vulkan_headers/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57 \
-"
-LIC_FILES_CHKSUM:append = " ${@bb.utils.contains('PACKAGECONFIG', 'gpu', d.getVar('LITERT_GPU_LIC_FILES_CHKSUM'), '', d)}"
+SRCREV_FORMAT:append = "${@bb.utils.contains('PACKAGECONFIG', 'gpu', '_openglheaders', '', d)}"
 
 LITERT_GPU_CMAKE_FLAGS = " \
-    -DFETCHCONTENT_SOURCE_DIR_OPENCL_HEADERS=${DEPS_DIR}/opencl_headers \
-    -DFETCHCONTENT_SOURCE_DIR_VULKAN_HEADERS=${DEPS_DIR}/vulkan_headers \
+    -DOPENCL_HEADERS_INCLUDE_DIR:PATH=${STAGING_INCDIR} \
     -DFETCHCONTENT_SOURCE_DIR_OPENGL_HEADERS=${DEPS_DIR}/opengl_headers \
     -DFETCHCONTENT_SOURCE_DIR_EGL_HEADERS=${DEPS_DIR}/egl-headers \
 "
@@ -95,6 +88,7 @@ do_configure:prepend() {
         -DCMAKE_BUILD_TYPE=Release \
         -DTFLITE_ENABLE_XNNPACK=ON \
         -DTFLITE_ENABLE_GPU=${@bb.utils.contains('PACKAGECONFIG', 'gpu', 'ON', 'OFF', d)} \
+        ${@bb.utils.contains('PACKAGECONFIG', 'gpu', '-DVULKAN_HEADERS_INCLUDE_DIR:PATH=${STAGING_INCDIR}', '', d)} \
         -DXNNPACK_ENABLE_KLEIDIAI=ON \
         -DXNNPACK_ENABLE_ARM_SME=OFF \
         -DXNNPACK_ENABLE_SME=OFF \
@@ -109,10 +103,6 @@ do_configure:prepend() {
         [ ! -d "${TFLITE_BUILD_DIR}/${dep}" ] && \
             ln -sf "${DEPS_DIR}/${dep}" "${TFLITE_BUILD_DIR}/${dep}"
     done
-    if [ "${@bb.utils.filter('PACKAGECONFIG', 'gpu', d)}" ] && \
-        [ ! -d "${TFLITE_BUILD_DIR}/opencl_headers" ]; then
-        ln -sfn "${DEPS_DIR}/opencl_headers" "${TFLITE_BUILD_DIR}/opencl_headers"
-    fi
     # fp16 -> FP16-source (LiteRT references ${TFLITE_BUILD_DIR}/FP16-source/include)
     [ ! -d "${TFLITE_BUILD_DIR}/FP16-source" ] && \
         ln -sf "${DEPS_DIR}/fp16" "${TFLITE_BUILD_DIR}/FP16-source"

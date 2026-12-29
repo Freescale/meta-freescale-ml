@@ -1,0 +1,27 @@
+From: Copilot <223556219+Copilot@users.noreply.github.com>
+Subject: [PATCH] cmake: Allow using staged Vulkan headers
+
+Use Vulkan headers supplied by the build system instead of fetching
+Vulkan-Headers when an include directory is supplied. Keep the existing
+behavior for standalone builds.
+
+Upstream-Status: Pending
+
+diff --git a/tflite/tools/cmake/modules/vulkan_headers.cmake b/tflite/tools/cmake/modules/vulkan_headers.cmake
+--- a/tflite/tools/cmake/modules/vulkan_headers.cmake
++++ b/tflite/tools/cmake/modules/vulkan_headers.cmake
+@@ -14,5 +14,14 @@
+ # limitations under the License.
+ 
++if(DEFINED VULKAN_HEADERS_INCLUDE_DIR)
++  if(NOT EXISTS "${VULKAN_HEADERS_INCLUDE_DIR}/vulkan/vulkan.h")
++    message(FATAL_ERROR
++      "Vulkan headers not found at ${VULKAN_HEADERS_INCLUDE_DIR}/vulkan/vulkan.h")
++  endif()
++  include_directories(AFTER "${VULKAN_HEADERS_INCLUDE_DIR}")
++  return()
++endif()
++
+ if(TARGET vulkan_headers OR vulkan_headers_POPULATED)
+   return()
+ endif()

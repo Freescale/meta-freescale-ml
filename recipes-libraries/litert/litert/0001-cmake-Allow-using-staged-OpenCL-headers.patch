@@ -1,0 +1,82 @@
+From: Copilot <223556219+Copilot@users.noreply.github.com>
+Subject: [PATCH] cmake: Allow using staged OpenCL headers
+
+Use the build system's OpenCL headers in both CMake builds when an
+include directory is supplied, without populating a FetchContent
+source tree. Keep the existing behavior for standalone builds.
+Opt in to beta declarations because newer headers gate the command
+buffer extension used by the GPU delegate behind this macro.
+
+Upstream-Status: Pending
+
+diff --git a/litert/CMakeLists.txt b/litert/CMakeLists.txt
+--- a/litert/CMakeLists.txt
++++ b/litert/CMakeLists.txt
+@@ -333,8 +333,13 @@ include_directories(
+ 
+ list(APPEND CMAKE_MODULE_PATH "${TFLITE_SOURCE_DIR}/tools/cmake/modules")
+ 
+-if(EXISTS "${TFLITE_BUILD_DIR}/opencl_headers")
+-    include_directories(${TFLITE_BUILD_DIR}/opencl_headers)
++if(DEFINED OPENCL_HEADERS_INCLUDE_DIR)
++    find_package(opencl_headers REQUIRED)
++else()
++    set(OPENCL_HEADERS_INCLUDE_DIR "${TFLITE_BUILD_DIR}/opencl_headers")
++    if(EXISTS "${OPENCL_HEADERS_INCLUDE_DIR}")
++        include_directories("${OPENCL_HEADERS_INCLUDE_DIR}")
++    endif()
+ endif()
+ 
+ # Add FP16 headers include directory
+diff --git a/litert/c/CMakeLists.txt b/litert/c/CMakeLists.txt
+--- a/litert/c/CMakeLists.txt
++++ b/litert/c/CMakeLists.txt
+@@ -69,7 +69,7 @@ target_include_directories(litert_c_api
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../..>
+         $<BUILD_INTERFACE:${TENSORFLOW_SOURCE_DIR}>
+         $<BUILD_INTERFACE:${TFLITE_SOURCE_DIR}>
+-        $<BUILD_INTERFACE:${TFLITE_BUILD_DIR}/opencl_headers>
++        $<BUILD_INTERFACE:${OPENCL_HEADERS_INCLUDE_DIR}>
+     PRIVATE
+         ${CMAKE_CURRENT_SOURCE_DIR}
+ )
+@@ -142,7 +142,7 @@ target_include_directories(litert_runtime_c_api_shared_lib
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../..>
+         $<BUILD_INTERFACE:${TENSORFLOW_SOURCE_DIR}>
+         $<BUILD_INTERFACE:${TFLITE_SOURCE_DIR}>
+-        $<BUILD_INTERFACE:${TFLITE_BUILD_DIR}/opencl_headers>
++        $<BUILD_INTERFACE:${OPENCL_HEADERS_INCLUDE_DIR}>
+     PRIVATE
+         ${CMAKE_CURRENT_SOURCE_DIR}
+ )
+diff --git a/litert/runtime/CMakeLists.txt b/litert/runtime/CMakeLists.txt
+--- a/litert/runtime/CMakeLists.txt
++++ b/litert/runtime/CMakeLists.txt
+@@ -90,7 +90,7 @@ target_include_directories(litert_runtime
+         $<BUILD_INTERFACE:${TENSORFLOW_SOURCE_DIR}>
+         $<BUILD_INTERFACE:${LITERT_XNNPACK_INCLUDE_DIR}>
+         $<BUILD_INTERFACE:${LITERT_PTHREADPOOL_INCLUDE_DIR}>
+-        $<BUILD_INTERFACE:${TFLITE_BUILD_DIR}/opencl_headers>
++        $<BUILD_INTERFACE:${OPENCL_HEADERS_INCLUDE_DIR}>
+     PRIVATE
+         ${CMAKE_CURRENT_SOURCE_DIR}
+ )
+diff --git a/tflite/tools/cmake/modules/opencl_headers.cmake b/tflite/tools/cmake/modules/opencl_headers.cmake
+--- a/tflite/tools/cmake/modules/opencl_headers.cmake
++++ b/tflite/tools/cmake/modules/opencl_headers.cmake
+@@ -14,5 +14,15 @@
+ # limitations under the License.
+ 
++if(DEFINED OPENCL_HEADERS_INCLUDE_DIR)
++  if(NOT EXISTS "${OPENCL_HEADERS_INCLUDE_DIR}/CL/cl.h")
++    message(FATAL_ERROR
++      "OpenCL headers not found at ${OPENCL_HEADERS_INCLUDE_DIR}/CL/cl.h")
++  endif()
++  include_directories(AFTER "${OPENCL_HEADERS_INCLUDE_DIR}")
++  add_compile_definitions(CL_ENABLE_BETA_EXTENSIONS)
++  return()
++endif()
++
+ if(TARGET opencl_headers OR opencl_headers_POPULATED)
+   return()
+ endif()
